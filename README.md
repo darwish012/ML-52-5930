@@ -1,205 +1,85 @@
-# ML-52-5930: Machine Learning Course Projects & Exercises
+# Machine Learning Notebooks and TinyML Model Export
 
-A comprehensive collection of machine learning projects and exercises covering fundamental to advanced ML algorithms, featuring interactive Jupyter Notebook implementations and a production-ready C++ TensorFlow Lite model for MNIST digit recognition.
+A collection of Python notebooks for clustering, classification, regression, and neural-network compression. The exercises explore preprocessing, model selection, and evaluation on several tabular datasets. A larger classification notebook predicts ADHD and sex labels from metadata and functional-connectome features, while a TinyML notebook compresses an MNIST model and exports its TensorFlow Lite bytes as C++ source.
 
-## 📋 Overview
+## Notebooks and files
 
-This repository showcases practical implementations of core machine learning techniques developed during the ML-52-5930 course. The projects demonstrate real-world applications of supervised learning, unsupervised learning, and deep learning methodologies.
+| File | What it contains |
+| --- | --- |
+| [Clustering Project.ipynb](Clustering%20Project.ipynb) | K-means, hierarchical clustering, and DBSCAN on synthetic blobs, Iris, and customer data; scaling, PCA, and clustering metrics. |
+| [Clustering Exercise.ipynb](Clustering%20Exercise.ipynb) | Credit-card data exploration and comparison of K-means, agglomerative clustering, and DBSCAN. |
+| [classification3.ipynb](classification3.ipynb) | Metadata/connectome preprocessing, imputation, outlier handling, feature selection, SMOTENC, and multi-output classifiers for `ADHD_Outcome` and `Sex_F`. Compares KNN, random forests, logistic regression, decision trees, naive Bayes, XGBoost, and neural-network models. |
+| [Exercise5_Logistic_Regression.ipynb](Exercise5_Logistic_Regression.ipynb) | Heart-data classification, scaling, logistic regression, confusion matrices, and performance curves. |
+| [KNN Exercise.ipynb](KNN%20Exercise.ipynb) | Sonar classification with scaling, a KNN pipeline, grid search, and classification metrics. |
+| [Exercise10.ipynb](Exercise10.ipynb) | Random-forest classification and grid search on banknote-authentication data. |
+| [Regression Task.ipynb](Regression%20Task.ipynb) | Ames sale-price prediction using linear regression and degree-2 polynomial features with Ridge regularization. |
+| [lab7.ipynb](lab7.ipynb) | MNIST teacher/student distillation, structured pruning, weight clustering, quantization-aware training, INT8 conversion, and evaluation. |
+| [model.cc](model.cc), [model.h](model.h) | Exported `mnist_model` byte array and declarations; the array contains 14,720 bytes of TensorFlow Lite model data. |
 
-## 🎯 Projects & Exercises
+## Requirements and opening notebooks
 
-### Core Machine Learning Projects
+Use Python and Jupyter Notebook or another notebook environment. The general tabular exercises import NumPy, pandas, Matplotlib, seaborn, scikit-learn, SciPy, and, in the clustering project, plotnine.
 
-1. **Clustering Project** (`Clustering Project.ipynb`)
-   - Comprehensive unsupervised learning implementation
-   - Multiple clustering algorithms and techniques
-   - Data visualization and cluster analysis
-   - Real-world dataset applications
+From the repository root:
 
-2. **Classification Tasks** (`classification3.ipynb`)
-   - Multi-class classification implementation
-   - Advanced classification algorithms
-   - Model evaluation and performance metrics
-   - Feature engineering and preprocessing
-
-3. **Logistic Regression** (`Exercise5_Logistic_Regression.ipynb`)
-   - Binary classification fundamentals
-   - Sigmoid activation and decision boundaries
-   - Model interpretation and probability predictions
-   - ROC curves and AUC analysis
-
-### Specialized Algorithms
-
-4. **K-Nearest Neighbors (KNN)** (`KNN Exercise.ipynb`)
-   - Distance-based classification
-   - Hyperparameter tuning (k-value optimization)
-   - Performance analysis and visualization
-
-5. **Regression Tasks** (`Regression Task.ipynb`)
-   - Linear and non-linear regression
-   - Prediction modeling
-   - Error metrics and model evaluation
-
-### Advanced Topics
-
-6. **Clustering Exercises** (`Clustering Exercise.ipynb`)
-   - K-means, hierarchical clustering
-   - Dimensionality reduction techniques
-   - Centroid analysis and optimization
-
-7. **Lab 7 & Exercise 10** (`lab7.ipynb`, `Exercise10.ipynb`)
-   - Advanced ML concepts
-   - Real-world problem solving
-   - Integration of multiple techniques
-
-### Production Implementation
-
-8. **MNIST Model (C++)** (`model.cc`, `model.h`)
-   - TensorFlow Lite MNIST digit recognition model
-   - Optimized C++ implementation
-   - Binary model format for embedded systems
-   - High-performance inference
-
-## 🛠️ Technologies & Libraries
-
-### Python (Jupyter Notebooks - 98.3%)
-- **NumPy** - Numerical computing and array operations
-- **Pandas** - Data manipulation and analysis
-- **Scikit-learn** - Machine learning algorithms and preprocessing
-- **Matplotlib & Seaborn** - Data visualization
-- **TensorFlow/Keras** - Deep learning (where applicable)
-- **SciPy** - Scientific computing
-
-### C++ (Production Model - 1.7%)
-- **TensorFlow Lite** - Lightweight ML inference engine
-- **Standard C++ Libraries** - Core functionality
-
-## 🚀 Quick Start
-
-### Prerequisites
-```
-- Python 3.7+
-- Jupyter Notebook or JupyterLab
-- pip or conda package manager
-- C++11 compiler (for model compilation)
+```bash
+python -m pip install notebook numpy pandas matplotlib seaborn scikit-learn scipy plotnine
+python -m notebook
 ```
 
-### Installation
+Open a notebook and run its cells in order after supplying its input files. For `classification3.ipynb`, the additional imports and Excel inputs require:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/darwish012/ML-52-5930.git
-   cd ML-52-5930
-   ```
-
-2. **Set up Python environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install dependencies**
-   ```bash
-   pip install numpy pandas scikit-learn matplotlib seaborn jupyter tensorflow
-   ```
-
-4. **Launch Jupyter Notebook**
-   ```bash
-   jupyter notebook
-   ```
-
-## 📊 Project Structure
-
-```
-ML-52-5930/
-├── Clustering Project.ipynb          # Main clustering implementation
-├── classification3.ipynb             # Classification project
-├── Exercise5_Logistic_Regression.ipynb
-├── KNN Exercise.ipynb
-├── Regression Task.ipynb
-├── Clustering Exercise.ipynb
-├── lab7.ipynb
-├── Exercise10.ipynb
-├── model.cc                          # TensorFlow Lite C++ model
-├── model.h                           # Model header file
-└── README.md
+```bash
+python -m pip install openpyxl imbalanced-learn xgboost joblib tensorflow keras-tuner
 ```
 
-## 🎓 Learning Outcomes
+There is no common requirements file or environment lockfile. `lab7.ipynb` contains its own setup cells specifying `tensorflow==2.17.*`, `numpy>=1.23,<2.0`, and `tensorflow-model-optimization`, plus a separate `ml_dtypes>=0.5` installation cell. These cells are not a verified dependency lock and may require compatibility adjustments. The notebook also uses `gdown` and imports `google.colab`; use Colab or adapt that import for a local run.
 
-Through these projects, I've gained proficiency in:
+## Input data
 
-- ✅ **Supervised Learning**: Classification and regression techniques
-- ✅ **Unsupervised Learning**: Clustering and dimensionality reduction
-- ✅ **Algorithm Implementation**: From scratch implementations and library usage
-- ✅ **Data Preprocessing**: Cleaning, normalization, and feature engineering
-- ✅ **Model Evaluation**: Metrics, validation strategies, and performance analysis
-- ✅ **Production Deployment**: Converting models to optimized C++ for inference
-- ✅ **Data Visualization**: Communicating insights effectively
+The tabular datasets are **not committed**. The notebooks read these filenames relative to their working directory:
 
-## 💡 Key Highlights
+| Notebook | Required input files |
+| --- | --- |
+| Clustering Project | `Customer_data.csv`; synthetic blobs and Iris are generated/loaded through scikit-learn. |
+| Clustering Exercise | `CC_GENERAL.csv` |
+| Logistic Regression | `heart.csv` |
+| KNN Exercise | `sonar.all-data.csv` |
+| Exercise10 | `data_banknote_authentication.csv` |
+| Regression Task | `AMES_Final_DF.csv` |
+| classification3 | Training and test metadata/connectome files listed below. |
 
-### Machine Learning Algorithms Implemented
-- K-Means Clustering
-- Hierarchical Clustering
-- Logistic Regression
-- K-Nearest Neighbors (KNN)
-- Linear & Non-Linear Regression
-- Multi-class Classification
-- Neural Network models with TensorFlow Lite
+The classification notebook expects:
 
-### Datasets & Applications
-- MNIST dataset (digit recognition)
-- Real-world classification datasets
-- Synthetic clustering datasets
-- Regression problem datasets
-
-## 📈 Model Performance
-
-Each project includes:
-- Comprehensive evaluation metrics
-- Cross-validation results
-- Performance comparisons
-- Visualized results and insights
-- Error analysis and interpretability
-
-## 🔧 Usage Examples
-
-### Running a Notebook
-1. Open Jupyter: `jupyter notebook`
-2. Navigate to the desired `.ipynb` file
-3. Run cells sequentially to see algorithm execution
-4. Modify hyperparameters and observe results
-
-### Using the C++ Model
-```cpp
-#include "model.h"
-// Use the MNIST model for inference
-// Compile with TensorFlow Lite libraries
+```text
+TRAINING_SOLUTIONS.xlsx
+TRAIN_CATEGORICAL_METADATA_new.xlsx
+TRAIN_QUANTITATIVE_METADATA_new.xlsx
+TRAIN_FUNCTIONAL_CONNECTOME_MATRICES_new_36P_Pearson.csv
+Data Dictionary.xlsx
+TEST_CATEGORICAL.xlsx
+TEST_FUNCTIONAL_CONNECTOME_MATRICES.csv
+TEST_QUANTITATIVE_METADATA.xlsx
 ```
 
-## 📚 Additional Resources
+Its commented alternative paths refer to a `widsdatathon2025` Kaggle input directory. Supply the matching files and update paths for your environment; the repository does not include a dataset download script for them.
 
-- [Scikit-learn Documentation](https://scikit-learn.org/)
-- [TensorFlow Lite Guide](https://www.tensorflow.org/lite)
-- [Pandas Documentation](https://pandas.pydata.org/)
-- [NumPy Reference](https://numpy.org/doc/stable/)
+The TinyML notebook loads MNIST through `keras.datasets.mnist.load_data()` and downloads `teacher_weights.h5` using a Google Drive URL in its code. The weights are not included, and execution depends on access to that file. Teacher training code is also present inside a disabled multiline block.
 
-## 🤝 Contributing
+## Results and generated outputs
 
-This is a course project repository. For improvements, suggestions, or corrections, feel free to open an issue or pull request.
+The notebooks preserve figures, tables, model comparisons, classification reports, and regression errors, so their recorded work can be inspected without the missing tabular datasets. Saved outputs describe earlier runs rather than newly reproduced results.
 
-## 📄 License
+`lab7.ipynb` records **97.90%** test accuracy for its final INT8 model on 10,000 MNIST test images. It generates `model.tflite`, `model.cc`, and `model.h`; only the C++ source and header are committed. These files store a model, not a standalone inference application: firmware integration still requires a TensorFlow Lite-compatible runtime and input/output handling. No firmware project or C++ build entry point is included.
 
-This project is open source and available under the MIT License.
+The classification notebook writes model files such as `knn_model.pkl`, `random_forest_model.pkl`, and `keras_model.h5`, plus a prediction CSV. These generated artifacts are not included in the repository. Running the TinyML export cells also overwrites the local `model.cc` and `model.h` files.
 
-## 👤 Author
+## Tech stack and references
 
-**Darwish** - ML-52-5930 Course Projects  
-GitHub: [@darwish012](https://github.com/darwish012)
+Python, Jupyter, NumPy, pandas, SciPy, Matplotlib, seaborn, plotnine, scikit-learn, imbalanced-learn, XGBoost, TensorFlow/Keras, Keras Tuner, TensorFlow Model Optimization, and TensorFlow Lite model data in C++.
 
----
+Library references: [scikit-learn](https://scikit-learn.org/), [TensorFlow Lite guide](https://www.tensorflow.org/lite), [pandas](https://pandas.pydata.org/), and [NumPy](https://numpy.org/doc/stable/).
 
-**Last Updated**: June 2026  
-**Course Code**: ML-52-5930
+## Author
 
+Abdelrahman Darwish ([GitHub @darwish012](https://github.com/darwish012)).
